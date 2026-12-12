@@ -34,15 +34,14 @@ Download the installer or the portable build for your platform from the [latest 
 
 | Platform | Installer | Portable |
 |---|---|---|
-| Windows x64 | `rampp-setup-windows-x64.exe` | `rampp-x86_64-pc-windows-msvc.zip` |
-| Windows x86 | `rampp-setup-windows-x86.exe` | `rampp-i686-pc-windows-msvc.zip` |
-| Windows ARM64 | `rampp-setup-windows-arm64.exe` | `rampp-aarch64-pc-windows-msvc.zip` |
-| macOS Apple Silicon | `rampp-macos-arm64.dmg` | `rampp-aarch64-apple-darwin.tar.gz` |
-| macOS Intel | `rampp-macos-x64.dmg` | `rampp-x86_64-apple-darwin.tar.gz` |
-| Linux x64 | `rampp_<version>_amd64.deb` | `rampp-x86_64-unknown-linux-gnu.tar.gz` |
-| Linux ARM64 | `rampp_<version>_arm64.deb` | `rampp-aarch64-unknown-linux-gnu.tar.gz` |
+| Windows (x64, x86, ARM64) | `rampp-setup-windows.exe` | `rampp-portable-windows-x64.exe`, `-x86.exe`, `-arm64.exe` |
+| macOS (Apple Silicon + Intel) | `rampp-macos.dmg` | the app inside the dmg |
+| Linux x64 | `rampp-linux-x64.deb` | `rampp-portable-linux-x64` |
+| Linux ARM64 | `rampp-linux-arm64.deb` | `rampp-portable-linux-arm64` |
 
-The Windows installer needs no admin rights. Portable builds are a single binary: extract it and run `rampp`. Each release ships a `SHA256SUMS` file:
+The Windows setup installs the right build for your PC (x64, x86 or ARM64) and needs no admin rights.
+Portable builds are a single file: just run it (on Linux, `chmod +x` it first).
+The `rampp-update-*` archives are only used by the built-in updater.
 
 ```sh
 sha256sum -c SHA256SUMS --ignore-missing
