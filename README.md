@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  A fast, native control panel for Apache, MariaDB and MySQL.<br>
+  A fast, native local dev stack: Apache, PHP, MariaDB, MySQL, PostgreSQL, Redis and more.<br>
   One small binary for Windows, macOS and Linux. No Electron, no web view, no runtime.
 </p>
 
@@ -18,15 +18,20 @@
 
 ## Features
 
-- **Start, stop, restart** Apache, MariaDB and MySQL from one window, or all at once.
-- **Auto-detection** of existing installs: XAMPP, WAMP, Laragon, official installers, Homebrew and distro packages.
-- **Port awareness**: shows which process owns each port and can release it (graceful shutdown first, then kill).
-- **Live logs** per module plus a global journal, with log rotation.
-- **First-run setup** for databases: the data directory is initialized automatically.
-- **Quick actions**: open the config file, the admin page, a SQL console or a terminal with the server binaries on `PATH`.
-- **Built-in profiler** for CPU, memory and frame timings.
-- **Signed auto-updates** from GitHub Releases.
-- Dark and light themes with native window blur. Idle CPU usage stays under 0.5 %.
+- **Full local stack**: Apache, PHP, MariaDB, MySQL, PostgreSQL, Redis and Mailpit, started from one window or all at once.
+- **Version switching** from the window or the tray menu: several Apache, PHP, MariaDB, MySQL, PostgreSQL, Redis and Node versions side by side.
+- **Sites**: local `.test` virtual hosts with HTTPS from a local CA, a PHP version per site, per-site Apache and PHP logs, and a generated localhost home page.
+- **PHP tuning**: edit `php.ini` from the app (extensions, OPcache, Xdebug, limits) and toggle Apache modules.
+- **Database tools**: phpMyAdmin or Adminer, SQL console, database and table browser, scheduled compressed backups and restore.
+- **Dev tools**: Composer, `php`/`node`/`npm` shims on `PATH` that follow the active versions, Node version picker.
+- **Share a site** through a Cloudflare quick tunnel, with a public URL to copy.
+- **System integration**: install servers as Windows services, systemd user units or launchd agents; tray menu; launch at login; notifications.
+- **First-run wizard**: checks ports and the VC++ runtime, then downloads the servers you pick. Downloads are HTTPS-only and checksum-verified when the vendor publishes one.
+- **Auto-detection** of existing installs: XAMPP, WAMP, Laragon, official installers, Homebrew and distro packages, with import.
+- **Port awareness**: shows which process owns each port and can release it.
+- **Security tab**: scans each server (root without password, anonymous users, test database, remote root, network exposure) with one-click fixes.
+- **Export / import** the whole configuration (passwords excluded).
+- **Signed auto-updates** from GitHub Releases. Idle CPU usage stays under 0.5 %.
 
 ## Install
 
@@ -53,15 +58,14 @@ sha256sum -c SHA256SUMS --ignore-missing
 xattr -dr com.apple.quarantine /Applications/rampp.app
 ```
 
-**Linux**: needs a Vulkan-capable GPU driver and `libxkbcommon`. Binding to port 80 requires root or
+**Linux**: needs a Vulkan-capable GPU driver, `libxkbcommon` and `libdbus-1` (password storage). Binding to port 80 requires root or
 `sudo setcap 'cap_net_bind_service=+ep' ./rampp`; otherwise move Apache to a port above 1024.
 
 ## Usage
 
-1. Launch rampp. Installed servers are detected on first run.
-2. If a module shows **Non configuré**, click **Configurer** and point it to the server binary
-   (`httpd`, `mariadbd` or `mysqld`).
-3. Click **Démarrer**. The status turns green once the server listens on its port.
+1. Launch rampp. The first-run wizard checks your ports and offers to download servers; existing installs are detected.
+2. Click **Démarrer** on a server, or start everything from the tray menu.
+3. Add sites in **Sites**, pick their PHP version, and open them at `https://<name>.test`.
 
 Settings, data directories and logs live in:
 
@@ -81,11 +85,12 @@ compiled into the app and any update whose signature does not match is rejected.
 
 ## Security
 
-- Databases bind to `127.0.0.1` unless remote access is enabled in the settings.
-- New database data directories get an empty `root` password, as is usual for local development.
-  Set a password before exposing a server to a network.
-- Server binaries are validated (absolute path, expected file name) before launch.
-- No telemetry. The only network request is the update check against GitHub.
+- Every server binds to `127.0.0.1` unless network access is enabled, which then requires passwords.
+- Database passwords live in the system keychain (Windows Credential Manager, macOS Keychain, Secret Service on Linux), never in config files.
+- MariaDB/MySQL refuse local-file loading; PostgreSQL uses scram-sha-256; Redis gets a generated password.
+- New MariaDB/MySQL data directories start with an empty `root` password; the Security tab sets one in one click.
+- Config, backups and private keys are readable only by the current user. Downloads are HTTPS-only, size-limited and checked against archive path traversal.
+- No telemetry. Network requests are the update check and the downloads you start.
 
 ## License
 
