@@ -19,13 +19,20 @@
 ## Features
 
 - **Full local stack**: Apache, PHP, MariaDB, MySQL, PostgreSQL, Redis and Mailpit, started from one window or all at once.
-- **Version switching** from the window or the tray menu: several Apache, PHP, MariaDB, MySQL, PostgreSQL, Redis and Node versions side by side.
-- **Sites**: local `.test` virtual hosts with HTTPS from a local CA, a PHP version per site, per-site Apache and PHP logs, and a generated localhost home page.
+- **Version switching** from the window or the tray menu: several Apache, PHP, MariaDB, MySQL, PostgreSQL, Redis, Node, Python, Go and Java versions side by side.
+- **Zero-config sites**: drop a folder in the web folder and it is served as `<folder>.test` over HTTPS (local CA), with docroot detection for Laravel, Symfony, WordPress, Drupal and CakePHP. Pick a PHP version per site from a dropdown; per-site Apache and PHP logs; a localhost home page listing your projects.
+- **`rampp.toml` project file**: commit it with your code to declare the PHP, Node, Python, Go and Java versions, the docroot, databases to create, servers to start and env vars. A teammate clones the repo and gets the same setup.
+- **Site snapshots**: one click saves the project files and its databases; restore or delete them later.
+- **Dump viewer**: `dump()`, `dd()` and `rampp_dump()` show up live in a Dumps page, filterable by site.
+- **Mail per site**: Mailpit tags each site's mail, with a "Mails (N)" button on the site card.
+- **WordPress in one click**: download, database and user with a random password, `wp-config.php` with fresh salts, and WP-CLI.
+- **Open here**: terminal (with the active runtimes on `PATH`), editor and folder buttons on every site.
 - **PHP tuning**: edit `php.ini` from the app (extensions, OPcache, Xdebug, limits) and toggle Apache modules.
 - **Database tools**: phpMyAdmin or Adminer, SQL console, database and table browser, scheduled compressed backups and restore.
-- **Dev tools**: Composer, `php`/`node`/`npm` shims on `PATH` that follow the active versions, Node version picker.
+- **Dev tools**: Composer, plus `php`, `composer`, `node`, `npm`, `python`, `pip`, `go`, `java` and `wp` shims on `PATH` that follow the active versions.
+- **AI control (MCP)**: `rampp --mcp` exposes the whole app to Claude, Cursor and other MCP clients (servers, sites, databases, read-only-by-default SQL, logs, backups, snapshots, security, versions, WordPress). Off by default; Settings > Avancé copies the config snippet.
 - **Share a site** through a Cloudflare quick tunnel, with a public URL to copy.
-- **System integration**: install servers as Windows services, systemd user units or launchd agents; tray menu; launch at login; notifications.
+- **System integration**: install servers as Windows services, systemd user units or launchd agents; tray menu on all three platforms; launch at login straight to the tray, without admin rights; notifications.
 - **First-run wizard**: checks ports and the VC++ runtime, then downloads the servers you pick. Downloads are HTTPS-only and checksum-verified when the vendor publishes one.
 - **Auto-detection** of existing installs: XAMPP, WAMP, Laragon, official installers, Homebrew and distro packages, with import.
 - **Port awareness**: shows which process owns each port and can release it.
