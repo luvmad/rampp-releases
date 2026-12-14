@@ -50,20 +50,20 @@ Download the installer or the portable build for your platform from the [latest 
 
 | Platform | Installer | Portable |
 |---|---|---|
-| Windows (x64, x86, ARM64) | `rampp-setup-windows.exe` | `rampp-portable-windows-x64.exe`, `-x86.exe`, `-arm64.exe` |
-| macOS (Apple Silicon + Intel) | `rampp-macos.dmg` | the app inside the dmg |
-| Linux x64 | `rampp-linux-x64.deb`, `.rpm` | `rampp-portable-linux-x64` |
-| Linux ARM64 | `rampp-linux-arm64.deb`, `.rpm` | `rampp-portable-linux-arm64` |
+| Windows | `rampp-setup-windows.exe` (x64, x86, ARM64) | `rampp-portable-x86_64-pc-windows-msvc.zip` (x64), `i686-` (x86), `aarch64-` (ARM64) |
+| macOS (Apple Silicon + Intel) | `rampp-macos.dmg` | `rampp-portable-macos-*.tar.gz` |
+| Linux x64 | `rampp-linux-x64.deb`, `.rpm` | `rampp-portable-x86_64-unknown-linux-gnu.tar.gz` |
+| Linux ARM64 | `rampp-linux-arm64.deb`, `.rpm` | `rampp-portable-aarch64-unknown-linux-gnu.tar.gz` |
 
 The Windows setup installs the right build for your PC (x64, x86 or ARM64) and needs no admin rights.
-Portable builds are a single file: just run it (on Linux, `chmod +x` it first).
-The `rampp-update-*` archives are only used by the built-in updater.
+Portable archives hold a single binary: extract it and run it. GitHub shows the SHA-256 of every file on the release page.
+
+**Homebrew**:
 
 ```sh
-sha256sum -c SHA256SUMS --ignore-missing
+brew tap luvmad/rampp https://github.com/luvmad/rampp-releases
+brew install --cask rampp
 ```
-
-**Homebrew**: each release ships `rampp.rb`, a cask; put it in a tap and run `brew install --cask <tap>/rampp`.
 
 **macOS**: the binary is not notarized, so remove the quarantine flag once:
 
