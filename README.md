@@ -46,6 +46,8 @@
 
 ## Performance
 
+### Windows
+
 Measured on Windows 11 (AMD Ryzen 7 7800X3D 8-Core Processor), with the app open and idle:
 
 | | rampp |
@@ -54,6 +56,30 @@ Measured on Windows 11 (AMD Ryzen 7 7800X3D 8-Core Processor), with the app open
 | Idle CPU | < 0.05 % |
 | Download | 10 MB (Windows portable zip), 22 MB (installer for x64, x86 and ARM64) |
 | Binary size | 26 MB (Windows x64), 49 MB (Linux x64), 50 MB (macOS universal) |
+
+### macOS
+
+Measured on a MacBook Pro (Apple M5 Pro, 18 cores, 64 GB, macOS 27.2) with rampp 0.3.4 built from `main` for Apple Silicon,
+Apache on port 8080 and PHP 8.5 through php-fpm:
+
+| | rampp |
+|---|---|
+| Launch to window | 225 ms median (210–251 ms over 6 launches) |
+| Memory, app open and idle (Activity Monitor) | 78 MB |
+| Idle CPU, no server running | 0.23 % |
+| Idle CPU, 5 servers running | 0.37 % |
+| Start all (Apache, MariaDB, PostgreSQL, Redis, Mailpit) | all 5 listening in under 0.4 s |
+| Quit with 5 servers running | 0.5 s, every server and php-fpm stopped |
+| Whole stack resident memory (app, 5 servers, php-fpm) | ~340 MB |
+| Download | 25 MB (`rampp-installer-macos.dmg`) |
+
+HTTP throughput with ApacheBench, 10,000 requests to `127.0.0.1:8080`, no failed request:
+
+| Page | 1 connection | 16 connections | p99 at 16 connections |
+|---|---|---|---|
+| Static HTML | 11,244 req/s | 16,176 req/s | 1 ms |
+| PHP `echo` | 5,806 req/s | 13,048 req/s | 1 ms |
+| PHP + MariaDB (new PDO connection and `SELECT 1` per request) | 2,868 req/s | 9,158 req/s | 4 ms |
 
 Native GPU-rendered UI (GPUI): no Electron, no web view, no bundled runtime. Servers start as plain child processes, without containers or VMs.
 
