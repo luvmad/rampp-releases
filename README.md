@@ -42,7 +42,20 @@
 - **Port awareness**: shows which process owns each port and can release it.
 - **Security tab**: scans each server (root without password, anonymous users, test database, remote root, network exposure) with one-click fixes.
 - **Export / import** the whole configuration (passwords excluded).
-- **Signed auto-updates** from GitHub Releases. Idle CPU usage stays under 0.5 %.
+- **Signed auto-updates** from GitHub Releases.
+
+## Performance
+
+Measured on Windows 11 (AMD Ryzen 7 7800X3D 8-Core Processor), with the app open and idle:
+
+| | rampp |
+|---|---|
+| Memory (working set) | ~60 MB |
+| Idle CPU | < 0.05 % |
+| Download | 10 MB (Windows portable zip), 22 MB (installer for x64, x86 and ARM64) |
+| Binary size | 26 MB (Windows x64), 49 MB (Linux x64), 50 MB (macOS universal) |
+
+Native GPU-rendered UI (GPUI): no Electron, no web view, no bundled runtime. Servers start as plain child processes, without containers or VMs.
 
 ## Install
 
