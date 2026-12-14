@@ -50,13 +50,13 @@ Download the installer or the portable build for your platform from the [latest 
 
 | Platform | Installer | Portable |
 |---|---|---|
-| Windows | `rampp-setup-windows.exe` (x64, x86, ARM64) | `rampp-portable-x86_64-pc-windows-msvc.zip` (x64), `i686-` (x86), `aarch64-` (ARM64) |
-| macOS (Apple Silicon + Intel) | `rampp-macos.dmg` | `rampp-portable-macos-*.tar.gz` |
-| Linux x64 | `rampp-linux-x64.deb`, `.rpm` | `rampp-portable-x86_64-unknown-linux-gnu.tar.gz` |
-| Linux ARM64 | `rampp-linux-arm64.deb`, `.rpm` | `rampp-portable-aarch64-unknown-linux-gnu.tar.gz` |
+| Windows (x64, x86, ARM64 in one) | `rampp-installer-windows.exe` | `rampp-portable-windows-x86_64.zip`, `-i686.zip`, `-aarch64.zip` |
+| macOS (Apple Silicon + Intel in one) | `rampp-installer-macos.dmg` | the app inside the dmg |
+| Linux x64 | `rampp-installer-linux-x64.deb` or `.rpm` | `rampp-portable-linux-x86_64.tar.gz` |
+| Linux ARM64 | `rampp-installer-linux-arm64.deb` or `.rpm` | `rampp-portable-linux-aarch64.tar.gz` |
 
-The Windows setup installs the right build for your PC (x64, x86 or ARM64) and needs no admin rights.
-Portable archives hold a single binary: extract it and run it. GitHub shows the SHA-256 of every file on the release page.
+The Windows installer installs the right build for your PC (x64, x86 or ARM64) and needs no admin rights.
+Portable archives hold a single binary: extract it and run it. `rampp-update-*` is only used by the built-in updater. GitHub shows the SHA-256 of every file on the release page.
 
 **Homebrew**:
 
