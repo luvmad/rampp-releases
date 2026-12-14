@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  A fast, native local dev stack: Apache, PHP, MariaDB, MySQL, PostgreSQL, Redis and more.<br>
+  A fast, native local dev stack: Apache, Nginx, Caddy, PHP, MariaDB, MySQL, PostgreSQL, MongoDB, Redis and 20+ more.<br>
   One small binary for Windows, macOS and Linux. No Electron, no web view, no runtime.
 </p>
 
@@ -18,8 +18,9 @@
 
 ## Features
 
-- **Full local stack**: Apache, PHP, MariaDB, MySQL, PostgreSQL, Redis and Mailpit, started from one window or all at once.
-- **Version switching** from the window or the tray menu: several Apache, PHP, MariaDB, MySQL, PostgreSQL, Redis, Node, Python, Go and Java versions side by side.
+- **Full local stack**: Apache, Nginx, Caddy, FrankenPHP, Tomcat, PHP, MariaDB, MySQL, PostgreSQL, MongoDB, Redis, Memcached, Mailpit, MinIO, Meilisearch, Typesense, Qdrant, Elasticsearch, Neo4j, RabbitMQ, ClickHouse and llama.cpp, started from one window or all at once.
+- **Per-OS interface**: only the servers, packages and options available on your platform are shown.
+- **Version switching** from the window or the tray menu: several Apache, PHP, MariaDB, MySQL, PostgreSQL, Redis, Node, Python, Go, Java, Bun, Deno, .NET, Ruby and Rust versions side by side.
 - **Zero-config sites**: drop a folder in the web folder and it is served as `<folder>.test` over HTTPS (local CA), with docroot detection for Laravel, Symfony, WordPress, Drupal and CakePHP. Pick a PHP version per site from a dropdown; per-site Apache and PHP logs; a localhost home page listing your projects.
 - **`rampp.toml` project file**: commit it with your code to declare the PHP, Node, Python, Go and Java versions, the docroot, databases to create, servers to start and env vars. A teammate clones the repo and gets the same setup.
 - **Site snapshots**: one click saves the project files and its databases; restore or delete them later.
@@ -30,7 +31,10 @@
 - **PHP tuning**: edit `php.ini` from the app (extensions, OPcache, Xdebug, limits) and toggle Apache modules.
 - **Database tools**: phpMyAdmin or Adminer, SQL console, database and table browser, scheduled compressed backups and restore.
 - **Dev tools**: Composer, plus `php`, `composer`, `node`, `npm`, `python`, `pip`, `go`, `java` and `wp` shims on `PATH` that follow the active versions.
-- **AI control (MCP)**: `rampp --mcp` exposes the whole app to Claude, Cursor and other MCP clients (servers, sites, databases, read-only-by-default SQL, logs, backups, snapshots, security, versions, WordPress). Off by default; Settings > Avancé copies the config snippet.
+- **AI control (MCP)**: `rampp --mcp` exposes the whole app to Claude, Cursor and other MCP clients (servers, sites, databases, read-only-by-default SQL, logs, backups, snapshots, security, versions, WordPress). Off by default; Settings > Advanced copies the config snippet.
+- **Reverse proxy sites**: map a `.test` domain to any local port (Node, Vite, Rails, Django…).
+- **Scheduled jobs**: a Cron page to run commands on a schedule.
+- **10 languages**: English by default, language picker in Settings.
 - **Share a site** through a Cloudflare quick tunnel, with a public URL to copy.
 - **System integration**: install servers as Windows services, systemd user units or launchd agents; tray menu on all three platforms; launch at login straight to the tray, without admin rights; notifications.
 - **First-run wizard**: checks ports and the VC++ runtime, then downloads the servers you pick. Downloads are HTTPS-only and checksum-verified when the vendor publishes one.
@@ -48,8 +52,8 @@ Download the installer or the portable build for your platform from the [latest 
 |---|---|---|
 | Windows (x64, x86, ARM64) | `rampp-setup-windows.exe` | `rampp-portable-windows-x64.exe`, `-x86.exe`, `-arm64.exe` |
 | macOS (Apple Silicon + Intel) | `rampp-macos.dmg` | the app inside the dmg |
-| Linux x64 | `rampp-linux-x64.deb` | `rampp-portable-linux-x64` |
-| Linux ARM64 | `rampp-linux-arm64.deb` | `rampp-portable-linux-arm64` |
+| Linux x64 | `rampp-linux-x64.deb`, `.rpm` | `rampp-portable-linux-x64` |
+| Linux ARM64 | `rampp-linux-arm64.deb`, `.rpm` | `rampp-portable-linux-arm64` |
 
 The Windows setup installs the right build for your PC (x64, x86 or ARM64) and needs no admin rights.
 Portable builds are a single file: just run it (on Linux, `chmod +x` it first).
@@ -58,6 +62,8 @@ The `rampp-update-*` archives are only used by the built-in updater.
 ```sh
 sha256sum -c SHA256SUMS --ignore-missing
 ```
+
+**Homebrew**: each release ships `rampp.rb`, a cask; put it in a tap and run `brew install --cask <tap>/rampp`.
 
 **macOS**: the binary is not notarized, so remove the quarantine flag once:
 
@@ -71,7 +77,7 @@ xattr -dr com.apple.quarantine /Applications/rampp.app
 ## Usage
 
 1. Launch rampp. The first-run wizard checks your ports and offers to download servers; existing installs are detected.
-2. Click **Démarrer** on a server, or start everything from the tray menu.
+2. Click **Start** on a server, or start everything from the tray menu.
 3. Add sites in **Sites**, pick their PHP version, and open them at `https://<name>.test`.
 
 Settings, data directories and logs live in:
