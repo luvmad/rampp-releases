@@ -1,6 +1,6 @@
 cask "rampp" do
-  version "0.3.1"
-  sha256 "c63d1cd87ff092e6cf80be65799addb2bdd482e9f17b528ea58c39268dc53510"
+  version "0.3.2"
+  sha256 "b3040ea2832abdf5f25b603cdd1d58ca0e08b680d6b70aa309b141ad1fd8dabe"
 
   url "https://github.com/luvmad/rampp-releases/releases/download/v#{version}/rampp-installer-macos.dmg"
   name "rampp"
